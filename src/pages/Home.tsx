@@ -23,14 +23,14 @@ const sections = [
     topics: ["Orderverwerking", "Kwaliteitcontrole", "Presentatie & schapping", "Derving registreren"],
   },
   {
-    title: "Producten",
+    title: "Producten & kwaliteit",
     description:
-      "Alles over ons AGF-assortiment: seizoensproducten, leveranciers, kwaliteitseisen en bewaaradvies.",
+      "Praktische productkennis, kwaliteitsafspraken en werkinstructies voor onze AGF-producten.",
     path: "/producten",
     icon: Apple,
     color: "hsl(160 60% 42%)",
     bgColor: "hsl(160 60% 42% / 0.08)",
-    topics: ["Seizoenskalender", "Leveranciers", "Kwaliteitseisen", "Bewaartips"],
+    topics: ["Witlof", "Kwaliteit & derving", "Avondroutine", "Bereidingsadvies"],
   },
   {
     title: "Onboarding",

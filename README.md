@@ -5,7 +5,7 @@ Intern informatieportaal voor medewerkers van de AGF-afdeling (Aardappelen, Groe
 ## Secties
 
 - **Werkprocessen** — stappenplannen en werkinstructies voor veelvoorkomende taken
-- **Producten** — seizoensinformatie, leveranciers, kwaliteitseisen en bewaaradvies
+- **Producten & kwaliteit** — productkennis, kwaliteitsafspraken, derving en bereiding, inclusief een uitgewerkte witlofpagina
 - **Onboarding** — informatie voor nieuwe medewerkers: eerste week, team, systemen en FAQ
 
 ## Techniek
