@@ -1,21 +1,29 @@
-# React + TypeScript + Vite
+# AGF Medewerkersportaal — Boon's Markt Barendrecht
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Intern informatieportaal voor medewerkers van de AGF-afdeling (Aardappelen, Groenten & Fruit) van Boon's Markt Barendrecht.
 
-While this project uses React, Vite supports many popular JS frameworks. [See all the supported frameworks](https://vitejs.dev/guide/#scaffolding-your-first-vite-project).
+## Secties
 
-## Deploy Your Own
+- **Werkprocessen** — stappenplannen en werkinstructies voor veelvoorkomende taken
+- **Producten** — seizoensinformatie, leveranciers, kwaliteitseisen en bewaaradvies
+- **Onboarding** — informatie voor nieuwe medewerkers: eerste week, team, systemen en FAQ
 
-Deploy your own Vite project with Vercel.
+## Techniek
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/examples/tree/main/framework-boilerplates/vite-react&template=vite-react)
+- Vite + React + TypeScript
+- Tailwind CSS + shadcn/ui-componenten
+- React Router voor navigatie
+- Deployment via Vercel (auto-deploy bij push naar `main`)
 
-_Live Example: https://vite-react-example.vercel.app_
+## Lokaal ontwikkelen
 
-### Deploying From Your Terminal
+```bash
+npm install
+npm run dev
+```
 
-You can deploy your new Vite project with a single command from your terminal using [Vercel CLI](https://vercel.com/download):
+## Bouwen
 
-```shell
-$ vercel
+```bash
+npm run build
 ```
