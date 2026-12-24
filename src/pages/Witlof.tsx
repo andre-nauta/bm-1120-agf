@@ -15,6 +15,8 @@ import {
   Tag,
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import witlofMooi from "@/assets/witlof-mooi.svg";
+import witlofLichtgroen from "@/assets/witlof-lichtgroen.svg";
 
 const SECTION_COLOR = "hsl(160 60% 42%)";
 
@@ -193,6 +195,15 @@ export default function Witlof() {
                   In de presentatie
                 </span>
               </div>
+              <img
+                src={witlofMooi}
+                alt="Mooie witlof: een stevige, gesloten stronk met witte tot lichtgele bladeren"
+                width={640}
+                height={480}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full rounded-xl border border-emerald-200 bg-white object-cover shadow-sm"
+              />
               <div className="space-y-1">
                 <h3 className="text-lg font-extrabold text-emerald-950">Mooie witlof</h3>
                 <p className="text-sm text-emerald-800">Frisse, verzorgd uitziende stronkjes.</p>
@@ -221,6 +232,15 @@ export default function Witlof() {
                   Uit de presentatie
                 </span>
               </div>
+              <img
+                src={witlofLichtgroen}
+                alt="Witlof met lichtgroene verkleuringen aan de buitenbladeren en bladpunten"
+                width={640}
+                height={480}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full rounded-xl border border-amber-200 bg-white object-cover shadow-sm"
+              />
               <div className="space-y-1">
                 <h3 className="text-lg font-extrabold text-amber-950">Witlof met lichtgroene verkleuringen</h3>
                 <p className="text-sm text-amber-800">Stronkjes met zichtbare lichtgroene verkleuringen.</p>
