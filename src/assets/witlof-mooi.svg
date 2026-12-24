@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title description">
+  <title id="title">Mooie witlof</title>
+  <desc id="description">Een stevige, gesloten witlofstronk met witte tot lichtgele bladeren.</desc>
+  <defs>
+    <linearGradient id="background" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFFAF3"/>
+      <stop offset="100%" stop-color="#DCEFE3"/>
+    </linearGradient>
+    <linearGradient id="outer-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF4"/>
+      <stop offset="55%" stop-color="#F4EFD9"/>
+      <stop offset="100%" stop-color="#E5DCC0"/>
+    </linearGradient>
+    <linearGradient id="middle-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#FAF6E7"/>
+      <stop offset="100%" stop-color="#E9E0C5"/>
+    </linearGradient>
+    <linearGradient id="center-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#FFFDF4"/>
+      <stop offset="100%" stop-color="#F0E7CD"/>
+    </linearGradient>
+    <linearGradient id="base" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F3E8CD"/>
+      <stop offset="100%" stop-color="#D9C49E"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#214E3B" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" rx="32" fill="url(#background)"/>
+  <circle cx="320" cy="226" r="188" fill="#FFFFFF" opacity="0.52"/>
+  <circle cx="116" cy="112" r="9" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="526" cy="146" r="13" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="500" cy="344" r="7" fill="#FFFFFF" opacity="0.7"/>
+  <ellipse cx="320" cy="420" rx="142" ry="20" fill="#214E3B" opacity="0.12"/>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <path d="M300 396C250 374 214 322 210 262C205 190 250 104 320 42C286 132 264 214 270 286C274 337 284 374 300 396Z" fill="url(#outer-leaf)" stroke="#D6D0B1" stroke-width="2.2"/>
+    <path d="M340 396C390 374 426 322 430 262C435 190 390 104 320 42C354 132 376 214 370 286C366 337 356 374 340 396Z" fill="url(#outer-leaf)" stroke="#D6D0B1" stroke-width="2.2"/>
+    <path d="M286 378C244 362 214 322 210 276C246 292 276 326 286 378Z" fill="#EEE7CD" stroke="#D6D0B1" stroke-width="2"/>
+    <path d="M354 378C396 362 426 322 430 276C394 292 364 326 354 378Z" fill="#EEE7CD" stroke="#D6D0B1" stroke-width="2"/>
+    <path d="M316 398C275 366 248 310 252 246C256 172 292 96 320 58C300 144 286 218 291 284C295 340 305 378 316 398Z" fill="url(#middle-leaf)" stroke="#DCD5B8" stroke-width="2"/>
+    <path d="M324 398C365 366 392 310 388 246C384 172 348 96 320 58C340 144 354 218 349 284C345 340 335 378 324 398Z" fill="url(#middle-leaf)" stroke="#DCD5B8" stroke-width="2"/>
+    <path d="M320 396C283 340 278 250 320 74C362 250 357 340 320 396Z" fill="url(#center-leaf)" stroke="#DED7BA" stroke-width="2"/>
+    <path d="M320 376C300 314 300 218 320 116C340 218 340 314 320 376Z" fill="#FFFEF8" opacity="0.9"/>
+    <g fill="none" stroke="#CFC7A8" stroke-width="2" stroke-linecap="round" opacity="0.58">
+      <path d="M286 350C266 282 276 190 306 112"/>
+      <path d="M354 350C374 282 364 190 334 112"/>
+      <path d="M320 350C306 282 308 194 320 132"/>
+      <path d="M246 250C250 190 278 122 310 78"/>
+      <path d="M394 250C390 190 362 122 330 78"/>
+    </g>
+    <path d="M274 378Q320 400 366 378L358 406Q320 430 282 406Z" fill="url(#base)" stroke="#CDBB96" stroke-width="2"/>
+    <ellipse cx="320" cy="405" rx="38" ry="12" fill="#D5C09A"/>
+    <ellipse cx="320" cy="403" rx="25" ry="7" fill="#F3E7CB"/>
+    <path d="M304 404Q320 410 336 404" fill="none" stroke="#C4AC82" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

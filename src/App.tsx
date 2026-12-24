@@ -4,6 +4,7 @@ import { Layout } from "@/components/Layout";
 import Home from "@/pages/Home";
 import Werkprocessen from "@/pages/Werkprocessen";
 import Producten from "@/pages/Producten";
+import Witlof from "@/pages/Witlof";
 import Onboarding from "@/pages/Onboarding";
 import NotFound from "@/pages/NotFound";
 
@@ -17,6 +18,7 @@ const App = () => (
           <Route path="/" element={<Home />} />
           <Route path="/werkprocessen" element={<Werkprocessen />} />
           <Route path="/producten" element={<Producten />} />
+          <Route path="/producten/witlof" element={<Witlof />} />
           <Route path="/onboarding" element={<Onboarding />} />
           <Route path="*" element={<NotFound />} />
         </Route>
