@@ -1,133 +1,176 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ClipboardList,
   Apple,
-  GraduationCap,
   ArrowRight,
+  ClipboardList,
+  GraduationCap,
+  Recycle,
+  SearchX,
   Sprout,
-  Clock,
-  Users,
-  BookOpen,
+  Tag,
 } from "lucide-react";
+import { CategoryCard } from "@/components/CategoryCard";
+import { WikiSearch } from "@/components/WikiSearch";
 import { Card, CardContent } from "@/components/ui/card";
+import { matchesSearch } from "@/lib/search";
+import goudrenetImage from "@/assets/goudrenet.svg";
 
 const sections = [
   {
-    title: "Werkprocessen",
-    description:
-      "Stappenplannen, procedures en werkinstructies voor alle veelvoorkomende taken op de afdeling AGF.",
-    path: "/werkprocessen",
-    icon: ClipboardList,
-    color: "hsl(220 70% 45%)",
-    bgColor: "hsl(220 70% 45% / 0.08)",
-    topics: ["Orderverwerking", "Kwaliteitcontrole", "Presentatie & schapping", "Derving registreren"],
-  },
-  {
-    title: "Producten",
-    description:
-      "Alles over ons AGF-assortiment: seizoensproducten, leveranciers, kwaliteitseisen en bewaaradvies.",
+    title: "Producten & kwaliteit",
+    description: "Productkennis, seizoensinformatie, kwaliteit en praktisch bewaaradvies.",
     path: "/producten",
     icon: Apple,
-    color: "hsl(160 60% 42%)",
-    bgColor: "hsl(160 60% 42% / 0.08)",
-    topics: ["Seizoenskalender", "Leveranciers", "Kwaliteitseisen", "Bewaartips"],
+    color: "hsl(158 64% 32%)",
+    bgColor: "hsl(158 64% 32% / 0.12)",
+    topics: ["Goudrenet", "Seizoen", "Kwaliteit", "Bewaren"],
+  },
+  {
+    title: "Werkprocessen",
+    description: "Stappen, werkinstructies en hulp bij veelvoorkomende taken en storingen.",
+    path: "/werkprocessen",
+    icon: ClipboardList,
+    color: "hsl(217 75% 48%)",
+    bgColor: "hsl(217 75% 48% / 0.12)",
+    topics: ["Flessenband", "Kwaliteitcontrole", "Presentatie", "Derving"],
   },
   {
     title: "Onboarding",
-    description:
-      "Welkom! Alles wat je als nieuwe medewerker moet weten: eerste dagen, team, systemen en veelgestelde vragen.",
+    description: "Alles voor een goede start: je eerste week, het team, systemen en veelgestelde vragen.",
     path: "/onboarding",
     icon: GraduationCap,
-    color: "hsl(35 90% 55%)",
-    bgColor: "hsl(35 90% 55% / 0.08)",
-    topics: ["Eerste week", "Team & contacten", "Systemen & tools", "FAQ"],
+    color: "hsl(28 85% 45%)",
+    bgColor: "hsl(28 85% 45% / 0.12)",
+    topics: ["Eerste week", "Team", "Systemen", "FAQ"],
   },
 ];
 
 const quickLinks = [
-  { label: "Wie is wie?", icon: Users, path: "/onboarding" },
-  { label: "Openingstijden", icon: Clock, path: "/werkprocessen" },
-  { label: "Handboeken", icon: BookOpen, path: "/werkprocessen" },
+  { label: "Goudrenet aanbieding", path: "/producten/goudrenet", icon: Tag },
+  { label: "Naar de flessenband", path: "/werkprocessen#flessenband", icon: Recycle },
+  { label: "Ik ben nieuw", path: "/onboarding", icon: GraduationCap },
 ];
 
 export default function Home() {
+  const [query, setQuery] = useState("");
+  const filteredSections = sections.filter((section) =>
+    matchesSearch(query, [section.title, section.description, ...section.topics]),
+  );
+  const filteredQuickLinks = quickLinks.filter((link) => matchesSearch(query, [link.label]));
+
   return (
-    <div className="container mx-auto px-4 py-8 space-y-10 animate-fade-in">
-      {/* Hero */}
-      <section className="text-center space-y-4 py-6">
-        <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
-          <Sprout className="h-3.5 w-3.5" />
-          AGF Afdeling · Barendrecht
+    <div className="container mx-auto max-w-6xl animate-fade-in space-y-5 px-4 py-6 sm:space-y-8 sm:px-6 sm:py-8">
+      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-emerald-800 via-emerald-700 to-emerald-600 p-6 text-white shadow-lg sm:p-8">
+        <Apple className="absolute -right-10 -top-10 h-48 w-48 rotate-12 text-white/10" />
+        <div className="relative space-y-4 sm:space-y-5">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold">
+            <Sprout className="h-4 w-4" />
+            AGF wiki · Barendrecht
+          </div>
+          <div className="space-y-3">
+            <h1 className="max-w-xl font-display text-3xl font-black leading-tight sm:text-4xl">
+              Wat wil je vandaag weten?
+            </h1>
+            <p className="max-w-xl text-sm leading-relaxed text-emerald-50 sm:text-base">
+              Zoek een product, proces of praktisch antwoord. Alles voor jouw werk, overzichtelijk
+              bij elkaar.
+            </p>
+          </div>
+          <WikiSearch
+            value={query}
+            onChange={setQuery}
+            placeholder="Zoek bijvoorbeeld op Goudrenet of flessenband…"
+            label="Zoeken in de medewerkerswiki"
+          />
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-          Welkom bij het Medewerkersportaal
-        </h1>
-        <p className="mx-auto max-w-2xl text-muted-foreground text-sm sm:text-base">
-          Jouw centrale plek voor alle informatie over werkprocessen, producten en onboarding
-          binnen de AGF-afdeling van Boon's Markt Barendrecht.
-        </p>
       </section>
 
-      {/* Sectie-tegels */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {sections.map(({ title, description, path, icon: Icon, color, bgColor, topics }) => (
-          <Link key={path} to={path} className="group">
-            <Card
-              className="h-full transition-all duration-200 group-hover:shadow-md group-hover:-translate-y-0.5"
-              style={{ borderTopColor: color, borderTopWidth: 3 }}
-            >
-              <CardContent className="p-5 space-y-4">
-                <div
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg"
-                  style={{ backgroundColor: bgColor, color: color }}
-                >
+      <Link
+        to="/producten/goudrenet"
+        className="group block rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      >
+        <Card className="overflow-hidden rounded-3xl border-amber-200 bg-gradient-to-br from-amber-50 to-orange-100 transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg">
+          <CardContent className="grid gap-5 p-5 sm:grid-cols-[1fr_150px] sm:items-center sm:p-6">
+            <div className="space-y-3">
+              <span className="inline-flex rounded-full bg-amber-200/70 px-3 py-1 text-xs font-bold text-amber-900">
+                Aanbieding · 28 dec t/m 3 jan
+              </span>
+              <div className="space-y-2">
+                <h2 className="font-display text-2xl font-black text-amber-950">Goudrenet appels</h2>
+                <p className="text-sm leading-relaxed text-amber-900">
+                  Een stevige, friszure winterappel met veel aroma. Ontdek de smaak, bereidingen en
+                  verkooptips.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-2 text-sm font-bold text-amber-800">
+                Bekijk de Goudrenet-pagina
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </div>
+            <img
+              src={goudrenetImage}
+              alt="Goudrenetappels met een geelgouden schil en rode blos"
+              width={640}
+              height={420}
+              className="h-44 w-full rounded-2xl object-cover shadow-sm sm:h-36 sm:w-36"
+            />
+          </CardContent>
+        </Card>
+      </Link>
+
+      <section className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="font-display text-2xl font-extrabold tracking-tight">Categorieën</h2>
+          <p className="text-sm text-muted-foreground">Tik op een blok om de informatie te openen.</p>
+        </div>
+        {filteredSections.length > 0 ? (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredSections.map((section) => (
+              <CategoryCard key={section.path} {...section} to={section.path} />
+            ))}
+          </div>
+        ) : (
+          <Card className="rounded-2xl border-dashed">
+            <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
+              <SearchX className="h-9 w-9 text-muted-foreground" />
+              <div className="space-y-1">
+                <h3 className="font-display text-lg font-extrabold">Niets gevonden</h3>
+                <p className="text-sm text-muted-foreground">
+                  Probeer een andere zoekterm of bekijk alle categorieën.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                className="min-h-11 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground"
+              >
+                Wis zoekopdracht
+              </button>
+            </CardContent>
+          </Card>
+        )}
+      </section>
+
+      {filteredQuickLinks.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="font-display text-xl font-extrabold tracking-tight">Snel naar</h2>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {filteredQuickLinks.map(({ label, path, icon: Icon }) => (
+              <Link
+                key={path}
+                to={path}
+                className="flex min-h-14 items-center gap-3 rounded-2xl border bg-card p-4 text-sm font-bold shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <Icon className="h-5 w-5" />
-                </div>
-                <div className="space-y-1.5">
-                  <h2 className="text-lg font-bold tracking-tight">{title}</h2>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
-                </div>
-                <ul className="space-y-1">
-                  {topics.map((topic) => (
-                    <li key={topic} className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                      <span
-                        className="h-1 w-1 rounded-full shrink-0"
-                        style={{ backgroundColor: color }}
-                      />
-                      {topic}
-                    </li>
-                  ))}
-                </ul>
-                <div
-                  className="inline-flex items-center gap-1 text-xs font-semibold pt-1 transition-transform group-hover:translate-x-1"
-                  style={{ color }}
-                >
-                  Bekijk sectie <ArrowRight className="h-3 w-3" />
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-        ))}
-      </section>
-
-      {/* Snelkoppelingen */}
-      <section className="space-y-3">
-        <h2 className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
-          Snel naar
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          {quickLinks.map(({ label, icon: Icon, path }) => (
-            <Link
-              key={label}
-              to={path}
-              className="inline-flex items-center gap-1.5 rounded-full border bg-card px-4 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <Icon className="h-3.5 w-3.5" />
-              {label}
-            </Link>
-          ))}
-        </div>
-      </section>
+                </span>
+                {label}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

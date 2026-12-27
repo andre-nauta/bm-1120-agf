@@ -1,78 +1,125 @@
-import { Apple, Construction, Leaf, Truck, ShieldCheck, ThermometerSnowflake } from "lucide-react";
+import { useState } from "react";
+import {
+  Apple,
+  CalendarDays,
+  MousePointerClick,
+  SearchX,
+  ShieldCheck,
+  ThermometerSnowflake,
+  Truck,
+} from "lucide-react";
+import { CategoryCard } from "@/components/CategoryCard";
+import { PageHeader } from "@/components/PageHeader";
+import { WikiSearch } from "@/components/WikiSearch";
 import { Card, CardContent } from "@/components/ui/card";
+import { matchesSearch } from "@/lib/search";
 
-const SECTION_COLOR = "hsl(160 60% 42%)";
+const GREEN = "hsl(158 64% 32%)";
+const GREEN_BG = "hsl(158 64% 32% / 0.12)";
 
-const categorieen = [
+const categories = [
   {
-    title: "Seizoenskalender",
-    description: "Welke groenten en fruit zijn er per seizoen verkrijgbaar?",
-    icon: Leaf,
+    title: "Goudrenet appels",
+    description: "Herkennen, proeven, bewaren, bereiden en verkopen tijdens de aanbieding.",
+    icon: Apple,
+    color: "hsl(28 85% 45%)",
+    bgColor: "hsl(38 92% 50% / 0.16)",
+    to: "/producten/goudrenet",
+    topics: ["Smaak", "Gerechten", "Winter", "Verkooptips"],
+    badge: "28 dec–3 jan",
+    actionLabel: "Bekijk de Goudrenet-pagina",
   },
   {
-    title: "Leveranciers",
-    description: "Overzicht van onze vaste leveranciers en contactgegevens.",
-    icon: Truck,
+    title: "Seizoenskalender",
+    description: "Ontdek welke groenten en fruit per seizoen beschikbaar zijn.",
+    icon: CalendarDays,
+    color: GREEN,
+    bgColor: GREEN_BG,
+    topics: ["Groente", "Fruit", "Beschikbaarheid"],
+    badge: "Binnenkort",
   },
   {
     title: "Kwaliteitseisen",
-    description: "Waar moeten AGF-producten aan voldoen bij binnenkomst?",
+    description: "Waar let je op bij binnenkomst, in de presentatie en bij derving?",
     icon: ShieldCheck,
+    color: "hsl(217 75% 48%)",
+    bgColor: "hsl(217 75% 48% / 0.12)",
+    topics: ["Binnenkomst", "Presentatie", "Derving"],
+    badge: "Binnenkort",
   },
   {
     title: "Bewaaradvies",
-    description: "Optimale temperatuur en bewaaromstandigheden per productgroep.",
+    description: "Praktische afspraken over temperatuur en bewaring per productgroep.",
     icon: ThermometerSnowflake,
+    color: "hsl(190 75% 38%)",
+    bgColor: "hsl(190 75% 38% / 0.12)",
+    topics: ["Koelcel", "Temperatuur", "Productgroepen"],
+    badge: "Binnenkort",
+  },
+  {
+    title: "Leveranciers",
+    description: "Contactgegevens en afspraken met onze vaste leveranciers.",
+    icon: Truck,
+    color: "hsl(262 60% 50%)",
+    bgColor: "hsl(262 60% 50% / 0.12)",
+    topics: ["Contacten", "Bestellen", "Leveringen"],
+    badge: "Binnenkort",
   },
 ];
 
 export default function Producten() {
-  return (
-    <div className="container mx-auto px-4 py-8 space-y-6 animate-fade-in">
-      {/* Pagina header */}
-      <div className="flex items-start gap-4">
-        <div
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: `${SECTION_COLOR} / 0.1`, color: SECTION_COLOR }}
-        >
-          <Apple className="h-6 w-6" />
-        </div>
-        <div className="space-y-1">
-          <h1 className="text-2xl font-extrabold tracking-tight">Producten</h1>
-          <p className="text-sm text-muted-foreground max-w-2xl">
-            Alles over ons AGF-assortiment: seizoensinformatie, leveranciers, kwaliteitseisen
-            en bewaaradvies.
-          </p>
-        </div>
-      </div>
+  const [query, setQuery] = useState("");
+  const filteredCategories = categories.filter((category) =>
+    matchesSearch(query, [category.title, category.description, ...category.topics]),
+  );
 
-      {/* Categorie tegels */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        {categorieen.map(({ title, description, icon: Icon }) => (
-          <Card
-            key={title}
-            className="transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
-            style={{ borderLeftColor: SECTION_COLOR, borderLeftWidth: 3 }}
-          >
-            <CardContent className="flex items-start gap-4 p-5">
-              <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg"
-                style={{ backgroundColor: `${SECTION_COLOR} / 0.1`, color: SECTION_COLOR }}
-              >
-                <Icon className="h-5 w-5" />
-              </div>
-              <div className="space-y-1">
-                <h2 className="font-bold text-sm">{title}</h2>
-                <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
-                <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground italic pt-1">
-                  <Construction className="h-3 w-3" />
-                  Wordt verder uitgewerkt
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+  return (
+    <div className="container mx-auto max-w-6xl animate-fade-in space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <PageHeader
+        eyebrow="Wiki · Producten"
+        title="Producten & kwaliteit"
+        description="Kies een categorie voor productkennis, kwaliteitsafspraken en praktisch advies voor op de werkvloer."
+        icon={Apple}
+        color={GREEN}
+        bgColor={GREEN_BG}
+      />
+      <WikiSearch
+        value={query}
+        onChange={setQuery}
+        placeholder="Zoek een product of onderwerp…"
+        label="Zoeken in producten en kwaliteit"
+      />
+      <div className="flex items-start gap-3 rounded-2xl bg-primary/10 p-4 text-sm leading-relaxed text-emerald-900">
+        <MousePointerClick className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+        <p>
+          <strong>Tik op een categorie.</strong> Actuele pagina’s openen direct; nieuwe onderdelen
+          worden stap voor stap aangevuld.
+        </p>
       </div>
+      {filteredCategories.length > 0 ? (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredCategories.map((category) => (
+            <CategoryCard key={category.title} {...category} />
+          ))}
+        </div>
+      ) : (
+        <Card className="rounded-2xl border-dashed">
+          <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
+            <SearchX className="h-9 w-9 text-muted-foreground" />
+            <div className="space-y-1">
+              <h2 className="font-display text-lg font-extrabold">Geen product gevonden</h2>
+              <p className="text-sm text-muted-foreground">Probeer een andere zoekterm.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="min-h-11 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground"
+            >
+              Wis zoekopdracht
+            </button>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="title description">
+  <title id="title">Goudrenetappels</title>
+  <desc id="description">Drie grote, licht onregelmatige goudrenetappels met een goudgele schil, rode blos en duidelijke bruine roestvlekken.</desc>
+  <defs>
+    <linearGradient id="background" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9E8"/>
+      <stop offset="100%" stop-color="#F3E3BC"/>
+    </linearGradient>
+    <radialGradient id="apple-skin" cx="32%" cy="24%" r="82%">
+      <stop offset="0%" stop-color="#F5DB88"/>
+      <stop offset="45%" stop-color="#E7C25D"/>
+      <stop offset="78%" stop-color="#D9A84E"/>
+      <stop offset="100%" stop-color="#C85B3F"/>
+    </radialGradient>
+    <linearGradient id="blush" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C94F3D" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#C94F3D" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="blush-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C94F3D" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#C94F3D" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5E9E55"/>
+      <stop offset="100%" stop-color="#2F6D45"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#6B4526" flood-opacity="0.2"/>
+    </filter>
+    <g id="apple">
+      <path d="M150 84C118 54 68 54 38 96C8 138 18 202 42 252C64 298 102 334 134 330C148 328 152 318 164 322C184 330 202 334 220 312C258 268 286 204 274 146C264 96 224 58 184 60C170 60 160 72 150 84Z" fill="url(#apple-skin)" stroke="#A86F3D" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M150 84C118 54 68 54 38 96C20 122 16 154 20 184C48 134 90 102 150 84Z" fill="url(#blush)"/>
+      <path d="M184 60C224 58 264 96 274 146C282 190 266 240 238 278C250 214 232 158 196 118C176 96 162 78 150 84C164 68 174 60 184 60Z" fill="url(#blush-right)"/>
+      <path d="M150 84C148 52 154 28 178 12" fill="none" stroke="#6D4A2F" stroke-width="12" stroke-linecap="round"/>
+      <path d="M164 46C192 8 238 10 264 28C238 66 196 74 164 46Z" fill="url(#leaf)" stroke="#2F6D45" stroke-width="2"/>
+      <path d="M172 46C198 38 224 32 248 30" fill="none" stroke="#A9C98D" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+      <path d="M66 122C48 164 58 218 82 254" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity="0.28"/>
+      <g fill="#936B43" stroke="#7E5B38" stroke-width="1.5" opacity="0.68">
+        <path d="M76 106C86 96 104 98 110 110C104 122 86 126 76 116Z"/>
+        <path d="M202 92C214 84 230 90 234 102C226 114 208 116 198 106Z"/>
+        <path d="M220 170C236 158 252 166 254 182C246 196 228 198 216 186Z"/>
+        <path d="M104 232C118 220 136 226 140 242C132 256 112 260 100 248Z"/>
+        <path d="M164 282C178 270 198 276 202 292C190 306 170 304 160 294Z"/>
+        <path d="M58 184C68 176 82 180 86 192C80 202 64 204 56 196Z"/>
+      </g>
+      <g fill="#F7E3A0" opacity="0.72">
+        <circle cx="122" cy="92" r="3.5"/>
+        <circle cx="216" cy="130" r="3.5"/>
+        <circle cx="96" cy="270" r="3.5"/>
+        <circle cx="154" cy="304" r="3"/>
+        <circle cx="244" cy="224" r="3"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="640" height="420" rx="32" fill="url(#background)"/>
+  <circle cx="320" cy="204" r="180" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="82" cy="82" r="10" fill="#FFFFFF" opacity="0.65"/>
+  <circle cx="558" cy="96" r="13" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="552" cy="320" r="8" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="320" cy="378" rx="230" ry="24" fill="#6B4526" opacity="0.13"/>
+  <g filter="url(#shadow)">
+    <use href="#apple" transform="translate(20 120) scale(0.62)"/>
+    <use href="#apple" transform="translate(410 120) scale(0.62)"/>
+    <use href="#apple" transform="translate(180 72) scale(0.86)"/>
+  </g>
+</svg>
