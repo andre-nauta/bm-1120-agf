@@ -1,94 +1,142 @@
-import { ClipboardList, Construction } from "lucide-react";
+import { useState } from "react";
+import {
+  ClipboardList,
+  LayoutGrid,
+  Package,
+  Recycle,
+  SearchX,
+  ShieldCheck,
+} from "lucide-react";
+import { PageHeader } from "@/components/PageHeader";
+import { WikiSearch } from "@/components/WikiSearch";
+import { WikiCategoryAccordion, type WikiCategory } from "@/components/WikiCategoryAccordion";
 import { Card, CardContent } from "@/components/ui/card";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { matchesSearch } from "@/lib/search";
 
-const SECTION_COLOR = "hsl(220 70% 45%)";
+const BLUE = "hsl(217 75% 48%)";
+const BLUE_BG = "hsl(217 75% 48% / 0.12)";
 
-const placeholderProcessen = [
+const categories: WikiCategory[] = [
   {
+    id: "flessenband",
+    title: "Flessenband",
+    description: "Alles over flesjes sorteren, veilig werken en wat je bij een storing doet.",
+    icon: Recycle,
+    color: "hsl(174 65% 35%)",
+    bgColor: "hsl(174 65% 35% / 0.12)",
+    topics: ["Flesjes sorteren", "Storingen & hulp", "Veilig werken"],
+    emptyMessage:
+      "De winkelpecifieke instructies voor sorteren en storingen worden toegevoegd. Gebruik tot die tijd de bestaande handleiding op de afdeling.",
+  },
+  {
+    id: "orderverwerking",
     title: "Orderverwerking",
-    description: "Hoe verwerk je binnenkomende orders en controleer je leveringen?",
-    steps: ["Stap 1: Order ontvangen en controleren", "Stap 2: Levering controleren op juistheid", "Stap 3: Afwijkingen registreren"],
+    description: "Zo controleer je binnenkomende orders en leveringen.",
+    icon: Package,
+    color: BLUE,
+    bgColor: BLUE_BG,
+    topics: ["Orders", "Leveringen", "Afwijkingen"],
+    numbered: true,
+    items: [
+      "Controleer de binnenkomende order op product, aantal en leverdatum.",
+      "Controleer de levering op juistheid, kwaliteit en temperatuur.",
+      "Registreer afwijkingen direct volgens de afdelingsprocedure.",
+    ],
   },
   {
-    title: "Kwaliteitcontrole",
-    description: "Richtlijnen voor het beoordelen van de kwaliteit van AGF-producten.",
-    steps: ["Stap 1: Visuele inspectie", "Stap 2: Temperatur meten", "Stap 3: Resultaten vastleggen"],
+    id: "kwaliteitscontrole",
+    title: "Kwaliteitscontrole",
+    description: "Beoordeel producten consequent en leg afwijkingen vast.",
+    icon: ShieldCheck,
+    color: "hsl(158 64% 32%)",
+    bgColor: "hsl(158 64% 32% / 0.12)",
+    topics: ["Visuele controle", "Temperatuur", "Registratie"],
+    numbered: true,
+    items: [
+      "Bekijk producten visueel op frisheid, schade en rijpheid.",
+      "Meet waar nodig de temperatuur en controleer de verpakking.",
+      "Leg de uitslag en eventuele afwijkingen vast.",
+    ],
   },
   {
+    id: "presentatie",
     title: "Presentatie & schapping",
-    description: "Zo presenteer je de afdeling aantrekkelijk en overzichtelijk voor klanten.",
-    steps: ["Stap 1: Schappen vullen volgens planogram", "Stap 2: Producten roteren (FIFO)", "Stap 3: Prijzen en labels controleren"],
+    description: "Maak de afdeling aantrekkelijk, overzichtelijk en klaar voor de klant.",
+    icon: LayoutGrid,
+    color: "hsl(28 85% 45%)",
+    bgColor: "hsl(28 85% 45% / 0.12)",
+    topics: ["Planogram", "FIFO", "Prijzen & labels"],
+    numbered: true,
+    items: [
+      "Vul het schap volgens het geldende presentatieplan.",
+      "Zet de oudste producten volgens FIFO vooraan.",
+      "Controleer prijzen en labels en zorg voor een nette, aantrekkelijke presentatie.",
+    ],
   },
   {
+    id: "derving",
     title: "Derving registreren",
-    description: "Hoe en wanneer registreer je derving in het systeem.",
-    steps: ["Stap 1: Derving vast stellen", "Stap 2: Registreren in KPI-systeem", "Stap 3: Oorzaak code kiezen"],
+    description: "Registreer derving op het juiste moment met de juiste oorzaak.",
+    icon: ClipboardList,
+    color: "hsl(0 65% 50%)",
+    bgColor: "hsl(0 65% 50% / 0.12)",
+    topics: ["Vaststellen", "KPI-systeem", "Oorzaakcode"],
+    numbered: true,
+    items: [
+      "Stel vast welke producten niet meer verkocht kunnen worden.",
+      "Registreer de derving in het KPI-systeem.",
+      "Kies de juiste oorzaakcode en volg de afdelingsafspraak.",
+    ],
   },
 ];
 
 export default function Werkprocessen() {
-  return (
-    <div className="container mx-auto px-4 py-8 space-y-6 animate-fade-in">
-      {/* Pagina header */}
-      <div className="flex items-start gap-4">
-        <div
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg"
-          style={{ backgroundColor: `${SECTION_COLOR} / 0.1`, color: SECTION_COLOR }}
-        >
-          <ClipboardList className="h-6 w-6" />
-        </div>
-        <div className="space-y-1">
-          <h1 className="text-2xl font-extrabold tracking-tight">Werkprocessen</h1>
-          <p className="text-sm text-muted-foreground max-w-2xl">
-            Stappenplannen en werkinstructies voor de meest voorkomende taken op de AGF-afdeling.
-            Klik op een proces om de stappen te bekijken.
-          </p>
-        </div>
-      </div>
+  const [query, setQuery] = useState("");
+  const filteredCategories = categories.filter((category) =>
+    matchesSearch(query, [
+      category.title,
+      category.description,
+      ...category.topics,
+      ...(category.items ?? []),
+    ]),
+  );
 
-      {/* Proces lijst */}
-      <div className="grid gap-3">
-        {placeholderProcessen.map((proces, index) => (
-          <Card key={proces.title} className="overflow-hidden">
-            <Accordion type="single" collapsible>
-              <AccordionItem value={`item-${index}`} className="border-b-0">
-                <AccordionTrigger className="px-5 py-4 hover:no-underline hover:bg-muted/50">
-                  <div className="flex items-center gap-3 text-left">
-                    <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-bold"
-                      style={{ backgroundColor: `${SECTION_COLOR} / 0.1`, color: SECTION_COLOR }}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <div className="font-semibold text-sm">{proces.title}</div>
-                      <div className="text-xs text-muted-foreground font-normal">{proces.description}</div>
-                    </div>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="px-5 pb-4">
-                  <ol className="space-y-2 ml-11">
-                    {proces.steps.map((step) => (
-                      <li key={step} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <span
-                          className="h-1.5 w-1.5 rounded-full shrink-0"
-                          style={{ backgroundColor: SECTION_COLOR }}
-                        />
-                        {step}
-                      </li>
-                    ))}
-                  </ol>
-                  <div className="ml-11 mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground italic">
-                    <Construction className="h-3 w-3" />
-                    Deze inhoud wordt verder uitgewerkt.
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </Card>
-        ))}
-      </div>
+  return (
+    <div className="container mx-auto max-w-5xl animate-fade-in space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <PageHeader
+        eyebrow="Wiki · Werkprocessen"
+        title="Werkprocessen"
+        description="Tik op een categorie voor stappen, werkinstructies en hulp bij veelvoorkomende taken."
+        icon={ClipboardList}
+        color={BLUE}
+        bgColor={BLUE_BG}
+      />
+      <WikiSearch
+        value={query}
+        onChange={setQuery}
+        placeholder="Zoek een proces of onderwerp…"
+        label="Zoeken in werkprocessen"
+      />
+      {filteredCategories.length > 0 ? (
+        <WikiCategoryAccordion categories={filteredCategories} />
+      ) : (
+        <Card className="rounded-2xl border-dashed">
+          <CardContent className="flex flex-col items-center gap-4 p-8 text-center">
+            <SearchX className="h-9 w-9 text-muted-foreground" />
+            <div className="space-y-1">
+              <h2 className="font-display text-lg font-extrabold">Geen proces gevonden</h2>
+              <p className="text-sm text-muted-foreground">Probeer een andere zoekterm.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setQuery("")}
+              className="min-h-11 rounded-xl bg-primary px-4 py-2 text-sm font-bold text-primary-foreground"
+            >
+              Wis zoekopdracht
+            </button>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

@@ -1,11 +1,12 @@
-# AGF Medewerkersportaal — Boon's Markt Barendrecht
+# AGF Medewerkerswiki — Boon's Markt Barendrecht
 
-Intern informatieportaal voor medewerkers van de AGF-afdeling (Aardappelen, Groenten & Fruit) van Boon's Markt Barendrecht.
+Mobiel informatieportaal voor medewerkers van de AGF-afdeling (Aardappelen, Groenten & Fruit) van Boon's Markt Barendrecht.
 
 ## Secties
 
-- **Werkprocessen** — stappenplannen en werkinstructies voor veelvoorkomende taken
-- **Producten** — seizoensinformatie, leveranciers, kwaliteitseisen en bewaaradvies
+- **Home** — zoekbare wiki-start met categorieblokken, snelkoppelingen en actuele aanbiedingen
+- **Werkprocessen** — uitklapbare stappenplannen en werkinstructies, inclusief de categorie flessenband
+- **Producten & kwaliteit** — productcategorieën en de complete Goudrenet-aanbiedingspagina
 - **Onboarding** — informatie voor nieuwe medewerkers: eerste week, team, systemen en FAQ
 
 ## Techniek
@@ -13,6 +14,7 @@ Intern informatieportaal voor medewerkers van de AGF-afdeling (Aardappelen, Groe
 - Vite + React + TypeScript
 - Tailwind CSS + shadcn/ui-componenten
 - React Router voor navigatie
+- Mobile-first navigatie met een vaste menubalk onderaan op telefoon
 - Deployment via Vercel (auto-deploy bij push naar `main`)
 
 ## Lokaal ontwikkelen
